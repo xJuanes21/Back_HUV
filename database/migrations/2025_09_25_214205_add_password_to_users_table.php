@@ -8,15 +8,26 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('password')->after('correo');
-        });
+        // Solo agregar la columna si no existe
+        if (!Schema::hasColumn('users', 'password')) {
+            Schema::table('users', function (Blueprint $table) {
+                // La agregamos después de 'correo' si existe, o al final si no
+                if (Schema::hasColumn('users', 'correo')) {
+                    $table->string('password')->after('correo');
+                } else {
+                    $table->string('password');
+                }
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('password');
-        });
+        // Solo eliminar la columna si existe
+        if (Schema::hasColumn('users', 'password')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('password');
+            });
+        }
     }
 };
