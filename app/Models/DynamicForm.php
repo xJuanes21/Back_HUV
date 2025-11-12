@@ -14,12 +14,19 @@ class DynamicForm extends Model
         'slug',
         'table_name',
         'columns_config',
-        'created_by'
+        'created_by',
+        'reminder_enabled',
+        'reminder_frequency',
+        'reminder_time',
+        'reminder_last_sent_at',
     ];
 
     protected $casts = [
-        'columns_config' => 'array'
+        'columns_config' => 'array',
+        'reminder_enabled' => 'boolean',
+        'reminder_last_sent_at' => 'datetime',
     ];
+
     public function userPermissions()
     {
         return $this->hasMany(UserDocumentPermission::class, 'document_id');

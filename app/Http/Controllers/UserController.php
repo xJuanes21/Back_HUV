@@ -24,7 +24,12 @@ class UserController extends Controller
             'password' => 'required|string|min:6',
             'telefono' => 'nullable|string|max:20',
             'rol' => 'required|in:' . implode(',', UserRole::values()),
-            'document_permissions' => 'sometimes|array' // 🔽 AGREGAR ESTO
+            'document_permissions' => 'sometimes|array',
+            'document_permissions.*.document_id' => 'required_with:document_permissions|exists:dynamic_forms,id',
+            'document_permissions.*.can_view' => 'boolean',
+            'document_permissions.*.can_edit' => 'boolean',
+            'document_permissions.*.can_delete' => 'boolean',
+            'document_permissions.*.requires_daily_submission' => 'boolean',
         ]);
 
         // 🔽 AGREGAR HASH DE CONTRASEÑA
@@ -44,6 +49,7 @@ class UserController extends Controller
                         'can_view' => $permission['can_view'] ?? false,
                         'can_edit' => $permission['can_edit'] ?? false,
                         'can_delete' => $permission['can_delete'] ?? false,
+                        'requires_daily_submission' => $permission['requires_daily_submission'] ?? false,
                     ]
                 );
             }
@@ -79,7 +85,12 @@ class UserController extends Controller
             'password' => 'sometimes|string|min:6',
             'telefono' => 'nullable|string|max:20',
             'rol' => 'sometimes|in:' . implode(',', UserRole::values()),
-            'document_permissions' => 'sometimes|array' // 🔽 AGREGAR ESTO
+            'document_permissions' => 'sometimes|array',
+            'document_permissions.*.document_id' => 'required_with:document_permissions|exists:dynamic_forms,id',
+            'document_permissions.*.can_view' => 'boolean',
+            'document_permissions.*.can_edit' => 'boolean',
+            'document_permissions.*.can_delete' => 'boolean',
+            'document_permissions.*.requires_daily_submission' => 'boolean',
         ]);
 
         // 🔽 AGREGAR HASH DE CONTRASEÑA SOLO SI SE PROPORCIONA

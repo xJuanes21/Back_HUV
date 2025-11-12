@@ -15,13 +15,15 @@ class UserDocumentPermission extends Model
         'document_id',
         'can_view',
         'can_edit',
-        'can_delete'
+        'can_delete',
+        'requires_daily_submission',
     ];
 
     protected $casts = [
         'can_view' => 'boolean',
         'can_edit' => 'boolean',
         'can_delete' => 'boolean',
+        'requires_daily_submission' => 'boolean',
     ];
 
     public function user()

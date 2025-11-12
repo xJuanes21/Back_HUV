@@ -43,7 +43,10 @@ class DynamicFormController extends Controller
             'columns.*.type' => 'required|string|in:string,text,number,decimal,date,datetime,boolean,enum',
             'columns.*.label' => 'required|string',
             'columns.*.required' => 'boolean',
-            'columns.*.options' => 'array|required_if:columns.*.type,enum'
+            'columns.*.options' => 'array|required_if:columns.*.type,enum',
+            'reminder_enabled' => 'sometimes|boolean',
+            'reminder_frequency' => 'sometimes|string|in:daily,weekly,monthly',
+            'reminder_time' => 'nullable|date_format:H:i',
         ]);
 
         // Generar nombre único para la tabla física
@@ -71,7 +74,10 @@ class DynamicFormController extends Controller
             'slug' => $validated['slug'],
             'table_name' => $tableName,
             'columns_config' => $validated['columns'],
-            'created_by' => $request->user()->id ?? null  // ✅ Corregido
+            'created_by' => $request->user()->id ?? null,  // ✅ Corregido
+            'reminder_enabled' => $validated['reminder_enabled'] ?? false,
+            'reminder_frequency' => $validated['reminder_frequency'] ?? 'daily',
+            'reminder_time' => $validated['reminder_time'] ?? null,
         ]);
 
         return response()->json([
@@ -103,6 +109,9 @@ class DynamicFormController extends Controller
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
             'slug' => ['sometimes', 'alpha_dash', Rule::unique('dynamic_forms')->ignore($id)],
+            'reminder_enabled' => 'sometimes|boolean',
+            'reminder_frequency' => 'sometimes|string|in:daily,weekly,monthly',
+            'reminder_time' => 'nullable|date_format:H:i',
         ]);
 
         $form->update($validated);
