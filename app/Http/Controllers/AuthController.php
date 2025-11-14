@@ -17,7 +17,7 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        // Buscar usuario por correo
+        // Buscar usuario por correo (columna 'correo')
         $user = User::where('correo', $request->correo)->first();
 
         // Verificar usuario y contraseña
